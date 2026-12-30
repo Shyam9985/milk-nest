@@ -119,7 +119,7 @@ exports.getBranchSummaryMdl = (user, from_date, to_date, filters = {}) => {
     left join dairy_farm_lst_t df on df.dairy_farm_id = b.dairy_farm_id 
     left join milk_production_lst_t mp on mp.branch_id = b.branch_id and mp.is_active = 1 and mp.production_date between ? and ? 
     where b.is_active = 1${filter.clause} 
-    group by b.branch_id, b.branch_name, b.branch_code, b.is_main_branch, b.dairy_farm_id, df.dairy_farm_name 
+    group by b.branch_id, b.branch_name, b.branch_code, b.is_main_branch, b.dairy_farm_id, df.dairy_farm_name, ct.cnt
     order by total desc, b.branch_name asc;`;
     return dbutils.executeQuery(qry, [from_date, to_date, ...filter.params], 'get dashboard branch summary model');
 }
